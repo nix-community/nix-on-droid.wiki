@@ -4,7 +4,7 @@
 
 For now you can follow these steps to create a working sshd server:
 
-1. Install `openssh` via `nix-env` or `nix-on-droid`
+1. Install `openssh` via `nix-env` or `nix-on-droid` or `nix shell` if you use flakes 
 2. Create host key: `ssh-keygen -t rsa -b 4096 -f ssh_host_rsa_key -N ""`
 3. Create `sshd_config` config file with following content:
     ```
