@@ -75,11 +75,18 @@
    };
    ```
 
-5. **Set Up Cachix for Substitutes**
+5. **Set Up Cachix for Substitutes and support building of aarch64 packages**
    To satisfy dependencies like `static-proot`, ensure the Nix settings (on the host were you run deploy-rs) include the necessary substituters and trusted public keys. This is crucial because `nix-on-droid` relies on prebuilt cross-compiled binaries for `proot-static`, which are specified by hard-coded Nix store paths in the configuration.
+
+   To support building aarch64 packages from a x86_64 host we can enable emulation of aarch64 using QEMU.
+
    **Nix Settings:**
    ```nix
    {
+     # Building for aarch64
+     boot.binfmt.emulatedSystems = ["aarch64-linux"];
+     nix.settings.extra-platforms = ["aarch64-linux" "arm-linux"];
+
      nix.settings = {
        substituters = [
          # "https://cache.nixos.org/"
