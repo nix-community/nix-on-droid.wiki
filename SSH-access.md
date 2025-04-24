@@ -12,7 +12,7 @@ For now you can follow these steps to create a working sshd server:
     Port 8022
     ```
 4. Create `~/.ssh/authorized_keys` and add a public key
-5. Run `sshd` with absolute path like: `$(which sshd) -f /path/to/sshd_config` (`-D` for disabling daemonizing, `-d` for debug output)
+5. Run `sshd` with absolute path like: `$(command -v sshd) -f /path/to/sshd_config` (`-D` for disabling daemonizing, `-d` for debug output)
 6. Connect to your phone via `ssh -p 8022 -l nix-on-droid -i /path/to/id_rsa <ip of phone>`
 
 We will provide a module for the sshd config and service in the future to simplify the initial setup.
